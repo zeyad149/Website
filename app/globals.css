@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────────────────
+   DESIGN TOKENS — the site's palette & fonts.
+   Tweak colors here and the whole site updates.
+   "ink"  = deep warm dark tones (backgrounds)
+   "sand" = warm light tones (text)
+   "ember" = the amber accent color (buttons, highlights)
+   ────────────────────────────────────────────────────────────────────────── */
+@theme {
+  --color-ink-950: #14100c;
+  --color-ink-900: #1b1612;
+  --color-ink-800: #251e17;
+  --color-ink-700: #33291f;
+  --color-ink-600: #4a3c2e;
+
+  --color-sand-100: #f5efe6;
+  --color-sand-200: #e9dfd0;
+  --color-sand-300: #d4c6b1;
+  --color-sand-400: #b0a18b;
+  --color-sand-500: #8d7f6a;
+
+  --color-ember-300: #f3c98c;
+  --color-ember-400: #e9ab55;
+  --color-ember-500: #db8f33;
+  --color-ember-600: #b86f1f;
+
+  /* Font stacks — the actual font files are loaded in app/[locale]/layout.tsx */
+  --font-arabic: var(--font-ibm-plex-arabic), "Tajawal", system-ui, sans-serif;
+  --font-latin: var(--font-manrope), system-ui, sans-serif;
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────── */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--color-ink-950);
+  color: var(--color-sand-100);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Each locale gets its primary font; the other stays as fallback so mixed
+   Arabic/Latin text (numbers, brand names) always renders well. */
+html[lang="ar"] body {
+  font-family: var(--font-arabic);
+}
+html[lang="en"] body {
+  font-family: var(--font-latin);
+}
+
+/* Slightly looser leading suits Arabic script. */
+html[lang="ar"] {
+  line-height: 1.7;
+}
+
+::selection {
+  background-color: var(--color-ember-500);
+  color: var(--color-ink-950);
+}
+
+/* Anchored sections stop below the sticky header. */
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* ── Reusable component classes ───────────────────────────────────────── */
+
+@layer components {
+  /* Primary call-to-action button (amber). */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--color-ember-400);
+    padding: 0.875rem 2rem;
+    font-weight: 700;
+    color: var(--color-ink-950);
+    transition:
+      background-color 200ms ease,
+      transform 200ms ease,
+      box-shadow 200ms ease;
+    box-shadow: 0 8px 30px -10px rgb(233 171 85 / 0.45);
+  }
+  .btn-primary:hover {
+    background-color: var(--color-ember-300);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 40px -10px rgb(233 171 85 / 0.55);
+  }
+  .btn-primary:focus-visible {
+    outline: 2px solid var(--color-ember-300);
+    outline-offset: 3px;
+  }
+
+  /* Secondary / ghost button. */
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in srgb, var(--color-sand-100) 25%, transparent);
+    padding: 0.875rem 2rem;
+    font-weight: 600;
+    color: var(--color-sand-100);
+    transition:
+      border-color 200ms ease,
+      background-color 200ms ease;
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-ember-400);
+    background-color: color-mix(in srgb, var(--color-ember-400) 8%, transparent);
+  }
+  .btn-ghost:focus-visible {
+    outline: 2px solid var(--color-ember-300);
+    outline-offset: 3px;
+  }
+
+  /* Small pill label above section titles. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in srgb, var(--color-ember-400) 35%, transparent);
+    background-color: color-mix(in srgb, var(--color-ember-400) 8%, transparent);
+    padding: 0.375rem 1rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-ember-300);
+  }
+
+  /* Card surface used across sections. */
+  .card {
+    border-radius: 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--color-sand-100) 8%, transparent);
+    background-color: var(--color-ink-900);
+  }
+}
+
+/* ── Scroll-reveal animation ──────────────────────────────────────────────
+   Elements with .reveal fade/rise in when scrolled into view (see
+   components/Reveal.tsx). Content stays visible when JS is disabled
+   (the "js" class is added by an inline script in the layout) and when
+   the user prefers reduced motion. */
+html.js .reveal {
+  opacity: 0;
+  translate: 0 1.5rem;
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    translate 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.js .reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal {
+    opacity: 1;
+    translate: 0 0;
+    transition: none;
+  }
+}
+
+/* ── Mobile testimonial carousel ─────────────────────────────────────── */
+.no-scrollbar {
+  scrollbar-width: none; /* Firefox */
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome / Safari */
+}

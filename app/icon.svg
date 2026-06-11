@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#14100c"/>
+  <!-- stylised spine: stacked vertebrae growing stronger -->
+  <rect x="24" y="10" width="16" height="9" rx="4.5" fill="#e9ab55" opacity="0.45"/>
+  <rect x="22" y="23" width="20" height="9" rx="4.5" fill="#e9ab55" opacity="0.7"/>
+  <rect x="20" y="36" width="24" height="9" rx="4.5" fill="#e9ab55" opacity="0.9"/>
+  <rect x="18" y="49" width="28" height="9" rx="4.5" fill="#e9ab55"/>
+</svg>
