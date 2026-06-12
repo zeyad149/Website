@@ -136,23 +136,29 @@ lib/locale.ts           Tiny locale helpers
 
 ### Color themes (the palette + the live theme picker)
 
-The site ships **10 swappable color themes**. A floating palette button sits
-in the bottom corner of every page — click it, pick a theme, and the whole
-site recolors **instantly**. Your choice is saved in the browser
-(localStorage) and re-applied on the next visit with no flash. Try them all,
-then keep whichever you like; you can also set one as the permanent default.
+The site's active theme is **Clay & Linen (طيني وكتاني)** — warm linen
+surfaces, terracotta primary accent, sage-green secondary.
+
+It ships with **10 swappable color themes** and a built-in picker: a
+floating palette button that recolors the whole site **instantly** so you
+can compare looks live. The picker is currently **switched off** for
+visitors — flip `showThemePicker` to `true` in `content/site.ts` whenever
+you want to browse themes again, and back to `false` for production.
 
 **How it works.** Each theme is a set of CSS variables. The picker sets
 `data-theme="<id>"` on `<html>` and those variables take over. Because
 Tailwind v4 compiles colors to CSS-variable references, this re-themes
-everything (text, surfaces, accents, borders, tints, glows) live.
+everything (text, surfaces, accents, borders, tints, glows) live. While the
+picker is enabled, the choice is saved in the browser (localStorage) and
+restored before paint; with the picker off, everyone gets the default.
 
 | What | Where |
 | ---- | ----- |
+| Picker on/off switch | `showThemePicker` in `content/site.ts` |
 | The 10 palettes (the actual colors) | `app/themes.css` — **generated**, don't hand-edit |
-| Palette source (edit here, then regenerate) | `scripts/gen-themes.mjs` → run `npm run gen:themes` |
-| The picker menu (names, preview swatches) | `content/themes.ts` |
-| Default theme + base token comments | `@theme` block in `app/globals.css` |
+| Palette source (edit here, then regenerate) | `scripts/gen-themes.mjs` (incl. `DEFAULT_ID`) → run `npm run gen:themes` |
+| The picker menu (names, preview swatches) | `content/themes.ts` (incl. `DEFAULT_THEME`) |
+| Default theme's base tokens | `@theme` block in `app/globals.css` |
 | Picker UI text (button label, heading) | `themePicker` in `content/ar.ts` / `content/en.ts` |
 
 **Token roles** (identical in every theme): `ink-*` = surfaces
@@ -167,8 +173,9 @@ freeze them.
 
 1. Edit the palette in `scripts/gen-themes.mjs` (each theme is one object of
    hex values), then run `npm run gen:themes` to rewrite `app/themes.css`.
-2. To change the default theme, set `DEFAULT_THEME` in `content/themes.ts`
-   **and** mirror that theme's base colors in the `@theme` block of
+2. To change the default theme: set `DEFAULT_ID` in `scripts/gen-themes.mjs`
+   and `DEFAULT_THEME` in `content/themes.ts`, run `npm run gen:themes`,
+   and mirror that theme's base colors in the `@theme` block of
    `app/globals.css` (so it shows before JavaScript runs).
 3. To rename a theme or change its preview dots, edit `content/themes.ts`.
 

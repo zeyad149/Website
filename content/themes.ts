@@ -40,7 +40,7 @@ export interface ThemeMeta {
 }
 
 /** The theme applied before anyone picks one. */
-export const DEFAULT_THEME: ThemeId = "eucalyptus";
+export const DEFAULT_THEME: ThemeId = "clay";
 
 /** localStorage key the picker uses to remember the choice. */
 export const THEME_STORAGE_KEY = "theme";

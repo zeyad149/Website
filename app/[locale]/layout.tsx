@@ -25,9 +25,9 @@ const latinFont = Manrope({
   display: "swap",
 });
 
-/** Tints the mobile browser UI (address bar) to match the cream background. */
+/** Tints the mobile browser UI (address bar) to match the linen background. */
 export const viewport: Viewport = {
-  themeColor: "#f4f1e8",
+  themeColor: "#f3eee6",
 };
 
 /** Pre-render the Arabic and English versions at build time. */
@@ -82,14 +82,15 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
   return (
     <html lang={locale} dir={dirFor(locale)}>
       <head>
-        {/* Runs before paint: (1) marks JS available for scroll-reveals,
-            (2) applies the saved color theme so there's no flash of the
-            default theme. Without JS, content stays visible and the default
-            theme (Eucalyptus) is used. */}
+        {/* Runs before paint: marks JS available for scroll-reveals; and —
+            only while the theme picker is enabled — restores the saved
+            theme so there's no flash of the default. With the picker off,
+            everyone gets the default theme (Clay & Linen). */}
         <script
           dangerouslySetInnerHTML={{
-            __html:
-              "(function(){try{var d=document.documentElement;d.classList.add('js');var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t);}catch(e){}})()",
+            __html: siteConfig.showThemePicker
+              ? "(function(){try{var d=document.documentElement;d.classList.add('js');var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t);}catch(e){}})()"
+              : "document.documentElement.classList.add('js')",
           }}
         />
       </head>
@@ -97,7 +98,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
         className={`${arabicFont.variable} ${latinFont.variable} bg-ink-950 text-sand-100`}
       >
         {children}
-        <ThemeSwitcher locale={locale} labels={t.themePicker} />
+        {siteConfig.showThemePicker ? (
+          <ThemeSwitcher locale={locale} labels={t.themePicker} />
+        ) : null}
       </body>
     </html>
   );

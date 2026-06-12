@@ -13,16 +13,16 @@
 /* Default-theme translucent tokens (apply before any data-theme is set;
    base --color-* defaults live in the @theme block of globals.css). */
 :root {
-  --t-line: #232a221f;
-  --t-line-2: #232a2238;
-  --t-accent: #5a9e7c52;
-  --t-tint: #5a9e7c17;
-  --t-tint-2: #5a9e7c26;
-  --t-neutral: #232a221a;
-  --t-neutral-2: #232a2238;
-  --t-overlay: #f1f3eedb;
-  --t-glow-1: #5a9e7c33;
-  --t-glow-2: #e0876329;
+  --t-line: #2d271f1f;
+  --t-line-2: #2d271f38;
+  --t-accent: #cf744052;
+  --t-tint: #cf744017;
+  --t-tint-2: #cf744026;
+  --t-neutral: #2d271f1a;
+  --t-neutral-2: #2d271f38;
+  --t-overlay: #f3eee6db;
+  --t-glow-1: #cf744033;
+  --t-glow-2: #7f9a5529;
 }
 
 /* ── Eucalyptus — calm spa green on warm white (DEFAULT) ── */

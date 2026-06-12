@@ -10,7 +10,7 @@ import SectionHeading from "./SectionHeading";
  */
 export default function Booking({ t }: { t: SiteContent }) {
   // Calendly embed, themed to match the site (colors are hex without "#").
-  const calendlySrc = `${siteConfig.calendlyUrl}?hide_gdpr_banner=1&background_color=fbfaf5&text_color=2b2f24&primary_color=46682a`;
+  const calendlySrc = `${siteConfig.calendlyUrl}?hide_gdpr_banner=1&background_color=fcf8f1&text_color=2d271f&primary_color=934821`;
 
   return (
     <section id="booking" className="bg-tint py-24 sm:py-32">

@@ -9,8 +9,10 @@
    Tweak colors here and the whole site updates.
 
    The site ships 10 swappable color themes (see app/themes.css + the picker
-   in components/ThemeSwitcher.tsx). The values below are the DEFAULT theme
-   ("Eucalyptus"); selecting another theme just overrides these variables.
+   in components/ThemeSwitcher.tsx, toggled via showThemePicker in
+   content/site.ts). The values below are the DEFAULT theme — "Clay & Linen"
+   (طيني وكتاني): warm linen surfaces, terracotta primary, sage secondary.
+   Selecting another theme just overrides these variables.
 
    Token roles (identical in every theme):
      "ink"   = SURFACES        (ink-950 = page bg, ink-900 = cards)
@@ -22,34 +24,34 @@
    these variables re-themes the whole site live.
    ────────────────────────────────────────────────────────────────────────── */
 @theme {
-  /* Surfaces (ink-950 = page, ink-900 = cards). */
-  --color-ink-950: #f1f3ee;
-  --color-ink-900: #fbfcf9;
-  --color-ink-800: #e6eae0;
-  --color-ink-700: #dbe0d2;
-  --color-ink-600: #c8d1bd;
+  /* Surfaces (ink-950 = page, ink-900 = cards) — warm linen. */
+  --color-ink-950: #f3eee6;
+  --color-ink-900: #fcf8f1;
+  --color-ink-800: #ebe3d6;
+  --color-ink-700: #e1d7c6;
+  --color-ink-600: #d2c4ad;
 
-  /* Text (sand-100 strongest → sand-500 faintest). */
-  --color-sand-100: #232a22;
-  --color-sand-200: #333b31;
-  --color-sand-300: #474f43;
-  --color-sand-400: #5c6356;
-  --color-sand-500: #79806f;
+  /* Text (sand-100 strongest → sand-500 faintest) — deep warm brown. */
+  --color-sand-100: #2d271f;
+  --color-sand-200: #3d362c;
+  --color-sand-300: #534a3d;
+  --color-sand-400: #685e4e;
+  --color-sand-500: #847864;
 
-  /* Primary accent. */
-  --color-ember-300: #3f7a5f; /* readable as accent TEXT on surfaces */
-  --color-ember-400: #5a9e7c; /* vivid — tints, borders, decorative */
-  --color-ember-500: #3c7a5d; /* deeper — button hover, gradients */
-  --color-ember-600: #2f6149; /* deepest — primary button base */
+  /* Primary accent — terracotta. */
+  --color-ember-300: #b65a31; /* readable as accent TEXT on surfaces */
+  --color-ember-400: #cf7440; /* vivid — tints, borders, decorative */
+  --color-ember-500: #b15a2c; /* deeper — button hover, gradients */
+  --color-ember-600: #934821; /* deepest — primary button base */
 
-  /* Secondary accent. */
-  --color-clay-300: #f0a98a;
-  --color-clay-400: #e08763;
-  --color-clay-500: #c25f3d;
-  --color-clay-600: #9c4a2e;
+  /* Secondary accent — sage green. */
+  --color-clay-300: #9fb37a;
+  --color-clay-400: #7f9a55;
+  --color-clay-500: #5f7a37;
+  --color-clay-600: #4b6128;
 
   /* Text/icon color on the primary button. */
-  --color-on-accent: #f5f8f2;
+  --color-on-accent: #f7f1e8;
 
   /* Font stacks — the actual font files are loaded in app/[locale]/layout.tsx */
   --font-arabic: var(--font-ibm-plex-arabic), "Tajawal", system-ui, sans-serif;

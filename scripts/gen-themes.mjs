@@ -37,6 +37,10 @@ const TRANSLUCENT = [
   ["--t-glow-2", "clay400", 16], // secondary decorative glow
 ];
 
+/** The site's default theme. Keep in sync with DEFAULT_THEME in
+ *  content/themes.ts and the @theme block in app/globals.css. */
+const DEFAULT_ID = "clay";
+
 // Base palette for each theme. Keep in sync with content/themes.ts swatches.
 const THEMES = [
   { id: "eucalyptus", scheme: "light", c: { ink950:"#f1f3ee",ink900:"#fbfcf9",ink800:"#e6eae0",ink700:"#dbe0d2",ink600:"#c8d1bd",sand100:"#232a22",sand200:"#333b31",sand300:"#474f43",sand400:"#5c6356",sand500:"#79806f",ember300:"#3f7a5f",ember400:"#5a9e7c",ember500:"#3c7a5d",ember600:"#2f6149",clay300:"#f0a98a",clay400:"#e08763",clay500:"#c25f3d",clay600:"#9c4a2e",onAccent:"#f5f8f2" }, comment:"Eucalyptus — calm spa green on warm white (DEFAULT)" },
@@ -101,7 +105,7 @@ let out = `/* ══════════════════════
 /* Default-theme translucent tokens (apply before any data-theme is set;
    base --color-* defaults live in the @theme block of globals.css). */
 :root {
-${translucentVars(THEMES[0].c, "  ")}
+${translucentVars(THEMES.find((t) => t.id === DEFAULT_ID).c, "  ")}
 }
 `;
 

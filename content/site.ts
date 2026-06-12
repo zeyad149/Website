@@ -14,6 +14,14 @@ export const siteConfig = {
   calendlyUrl: "https://calendly.com/CALENDLY_URL",
 
   /**
+   * ➤ THEME PICKER — set to true to show the floating palette button that
+   *   lets you preview all 10 color themes live on the site (useful while
+   *   choosing). Keep false in production so visitors see only your chosen
+   *   theme ("Clay & Linen" — set in content/themes.ts + app/globals.css).
+   */
+  showThemePicker: false,
+
+  /**
    * ➤ YOUR DOMAIN — used for SEO tags (canonical URLs, Open Graph, sitemap).
    *   Replace with your real domain once you have one, e.g. "https://example.com".
    *   The site works fine before you do this; search previews just look better after.
