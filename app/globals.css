@@ -1,47 +1,55 @@
 @import "tailwindcss";
+/* Color themes (the [data-theme] blocks). Default theme = Eucalyptus, whose
+   values are mirrored in the @theme block below so it applies before any
+   data-theme is set. See app/themes.css and components/ThemeSwitcher.tsx. */
+@import "./themes.css";
 
 /* ──────────────────────────────────────────────────────────────────────────
    DESIGN TOKENS — the site's palette & fonts.
    Tweak colors here and the whole site updates.
 
-   This is a LIGHT, warm "wellness / longevity" palette:
-     "ink"   = warm cream SURFACES (page background, cards). ink-950 is the
-               page base; higher-contrast surfaces (cards) sit a touch brighter.
-     "sand"  = deep charcoal-green TEXT. sand-100 is the strongest (headings),
-               sand-500 the faintest (decorative).
-     "ember" = the SAGE / olive-green primary accent (buttons, highlights).
-               ember-300 is tuned dark enough to read as text on cream;
-               ember-400 is a vivid sage for tints/borders; 500/600 go deeper.
-     "clay"  = the TERRACOTTA secondary accent (warm highlighted words).
-   (The names come from the original dark theme; only the values changed, so
-   every existing utility class keeps working — now in the light palette.)
+   The site ships 10 swappable color themes (see app/themes.css + the picker
+   in components/ThemeSwitcher.tsx). The values below are the DEFAULT theme
+   ("Eucalyptus"); selecting another theme just overrides these variables.
+
+   Token roles (identical in every theme):
+     "ink"   = SURFACES        (ink-950 = page bg, ink-900 = cards)
+     "sand"  = TEXT            (sand-100 strongest → sand-500 faintest)
+     "ember" = PRIMARY accent  (ember-600 = button base, ember-300 = accent text)
+     "clay"  = SECONDARY accent (warm highlights)
+     "on-accent" = text/icon color that sits ON the primary button
+   Because Tailwind v4 compiles color utilities to var() references, changing
+   these variables re-themes the whole site live.
    ────────────────────────────────────────────────────────────────────────── */
 @theme {
-  /* Surfaces — warm cream → near-white (ink-950 = page, ink-900 = cards). */
-  --color-ink-950: #f4f1e8;
-  --color-ink-900: #fbfaf5;
-  --color-ink-800: #ece6d8;
-  --color-ink-700: #e3dccb;
-  --color-ink-600: #d6ccb6;
+  /* Surfaces (ink-950 = page, ink-900 = cards). */
+  --color-ink-950: #f1f3ee;
+  --color-ink-900: #fbfcf9;
+  --color-ink-800: #e6eae0;
+  --color-ink-700: #dbe0d2;
+  --color-ink-600: #c8d1bd;
 
-  /* Text — deep charcoal-green (sand-100 strongest → sand-500 faintest). */
-  --color-sand-100: #2b2f24;
-  --color-sand-200: #3a3f30;
-  --color-sand-300: #4f5441;
-  --color-sand-400: #61664f;
-  --color-sand-500: #7c8168;
+  /* Text (sand-100 strongest → sand-500 faintest). */
+  --color-sand-100: #232a22;
+  --color-sand-200: #333b31;
+  --color-sand-300: #474f43;
+  --color-sand-400: #5c6356;
+  --color-sand-500: #79806f;
 
-  /* Primary accent — sage / olive green. */
-  --color-ember-300: #50762f; /* readable as accent TEXT on cream */
-  --color-ember-400: #76a049; /* vivid — tints, borders, decorative */
-  --color-ember-500: #5b8235; /* deeper — button hover, gradients */
-  --color-ember-600: #46682a; /* deepest — primary button base */
+  /* Primary accent. */
+  --color-ember-300: #3f7a5f; /* readable as accent TEXT on surfaces */
+  --color-ember-400: #5a9e7c; /* vivid — tints, borders, decorative */
+  --color-ember-500: #3c7a5d; /* deeper — button hover, gradients */
+  --color-ember-600: #2f6149; /* deepest — primary button base */
 
-  /* Secondary accent — terracotta (warm highlighted words). */
-  --color-clay-300: #e3a36a;
-  --color-clay-400: #cf7d3e;
-  --color-clay-500: #b05f24;
-  --color-clay-600: #8f4a18;
+  /* Secondary accent. */
+  --color-clay-300: #f0a98a;
+  --color-clay-400: #e08763;
+  --color-clay-500: #c25f3d;
+  --color-clay-600: #9c4a2e;
+
+  /* Text/icon color on the primary button. */
+  --color-on-accent: #f5f8f2;
 
   /* Font stacks — the actual font files are loaded in app/[locale]/layout.tsx */
   --font-arabic: var(--font-ibm-plex-arabic), "Tajawal", system-ui, sans-serif;
@@ -83,14 +91,15 @@ html[lang="ar"] {
 
 ::selection {
   background-color: var(--color-ember-500);
-  color: var(--color-ink-950);
+  color: var(--color-on-accent);
 }
 
-/* Subtle warm vignette so the cream page never feels flat. */
+/* Subtle two-tone vignette so the page never feels flat. Uses the themeable
+   --t-glow-* tokens (literal hex8) so it follows the active theme. */
 body {
   background-image:
-    radial-gradient(60rem 40rem at 50% -10%, rgb(118 160 73 / 0.07), transparent 60%),
-    radial-gradient(50rem 40rem at 100% 100%, rgb(207 125 62 / 0.06), transparent 55%);
+    radial-gradient(60rem 40rem at 50% -10%, var(--t-glow-1), transparent 60%),
+    radial-gradient(50rem 40rem at 100% 100%, var(--t-glow-2), transparent 55%);
   background-attachment: fixed;
 }
 
@@ -112,17 +121,17 @@ section[id] {
     background-color: var(--color-ember-600);
     padding: 0.875rem 2rem;
     font-weight: 700;
-    color: var(--color-ink-950);
+    color: var(--color-on-accent);
     transition:
       background-color 200ms ease,
       transform 200ms ease,
       box-shadow 200ms ease;
-    box-shadow: 0 10px 28px -12px rgb(70 104 42 / 0.5);
+    box-shadow: 0 10px 28px -12px rgb(0 0 0 / 0.28);
   }
   .btn-primary:hover {
     background-color: var(--color-ember-500);
     transform: translateY(-2px);
-    box-shadow: 0 16px 38px -12px rgb(70 104 42 / 0.55);
+    box-shadow: 0 16px 38px -12px rgb(0 0 0 / 0.32);
   }
   .btn-primary:focus-visible {
     outline: 2px solid var(--color-ember-600);
@@ -136,7 +145,7 @@ section[id] {
     justify-content: center;
     gap: 0.5rem;
     border-radius: 9999px;
-    border: 1px solid color-mix(in srgb, var(--color-sand-100) 28%, transparent);
+    border: 1px solid var(--t-line-2);
     padding: 0.875rem 2rem;
     font-weight: 600;
     color: var(--color-sand-100);
@@ -147,7 +156,7 @@ section[id] {
   .btn-ghost:hover {
     border-color: var(--color-ember-500);
     color: var(--color-ember-300);
-    background-color: color-mix(in srgb, var(--color-ember-400) 10%, transparent);
+    background-color: var(--t-tint);
   }
   .btn-ghost:focus-visible {
     outline: 2px solid var(--color-ember-600);
@@ -160,20 +169,67 @@ section[id] {
     align-items: center;
     gap: 0.5rem;
     border-radius: 9999px;
-    border: 1px solid color-mix(in srgb, var(--color-ember-400) 45%, transparent);
-    background-color: color-mix(in srgb, var(--color-ember-400) 12%, transparent);
+    border: 1px solid var(--t-accent);
+    background-color: var(--t-tint-2);
     padding: 0.375rem 1rem;
     font-size: 0.8125rem;
     font-weight: 700;
     color: var(--color-ember-300);
   }
 
-  /* Card surface used across sections — white on cream, with a soft lift. */
+  /* Card surface used across sections — raised over the page, soft lift. */
   .card {
     border-radius: 1.25rem;
-    border: 1px solid color-mix(in srgb, var(--color-sand-100) 12%, transparent);
+    border: 1px solid var(--t-line);
     background-color: var(--color-ink-900);
-    box-shadow: 0 1px 2px rgb(43 47 36 / 0.04), 0 12px 30px -18px rgb(43 47 36 / 0.18);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.04),
+      0 12px 30px -18px rgb(0 0 0 / 0.18);
+  }
+}
+
+/* ── Themeable translucent helpers ─────────────────────────────────────────
+   Tailwind v4 BAKES opacity-modified color utilities (e.g. `bg-ember-400/8`)
+   to a static hex at build time, which would freeze them on one theme. These
+   helpers reference the precomputed --t-* tokens (defined per theme in
+   app/themes.css) as bare var()s, which the compiler leaves alone — so they
+   re-theme live. Use these instead of any `/opacity` color utility. */
+@utility border-line {
+  border-color: var(--t-line);
+}
+@utility border-line-2 {
+  border-color: var(--t-line-2);
+}
+@utility border-accent {
+  border-color: var(--t-accent);
+}
+@utility bg-tint {
+  background-color: var(--t-tint);
+}
+@utility bg-tint-2 {
+  background-color: var(--t-tint-2);
+}
+@utility bg-neutral {
+  background-color: var(--t-neutral);
+}
+@utility bg-neutral-2 {
+  background-color: var(--t-neutral-2);
+}
+/* Frosted surface for the sticky header / mobile menu (pair with backdrop-blur). */
+@utility bg-overlay {
+  background-color: var(--t-overlay);
+}
+/* Large decorative blurred glows behind hero / final CTA. */
+@utility glow-primary {
+  background-color: var(--t-glow-1);
+}
+@utility glow-secondary {
+  background-color: var(--t-glow-2);
+}
+/* Accent divider color for `divide-*` strips. */
+@utility divide-accent {
+  & > :not([hidden]) ~ :not([hidden]) {
+    border-color: var(--t-accent);
   }
 }
 

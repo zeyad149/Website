@@ -3,6 +3,7 @@ import { IBM_Plex_Sans_Arabic, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import { dirFor, getContent, isLocale, locales } from "@/lib/locale";
 import { siteConfig } from "@/content/site";
+import ThemeSwitcher from "@/components/ThemeSwitcher";
 import "../globals.css";
 
 /*
@@ -76,15 +77,19 @@ export async function generateMetadata({
 export default async function LocaleLayout({ children, params }: LayoutProps) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  const t = getContent(locale);
 
   return (
     <html lang={locale} dir={dirFor(locale)}>
       <head>
-        {/* Marks that JS is available, enabling scroll-reveal animations.
-            Without JS, all content stays fully visible. */}
+        {/* Runs before paint: (1) marks JS available for scroll-reveals,
+            (2) applies the saved color theme so there's no flash of the
+            default theme. Without JS, content stays visible and the default
+            theme (Eucalyptus) is used. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js')",
+            __html:
+              "(function(){try{var d=document.documentElement;d.classList.add('js');var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t);}catch(e){}})()",
           }}
         />
       </head>
@@ -92,6 +97,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
         className={`${arabicFont.variable} ${latinFont.variable} bg-ink-950 text-sand-100`}
       >
         {children}
+        <ThemeSwitcher locale={locale} labels={t.themePicker} />
       </body>
     </html>
   );

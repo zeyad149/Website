@@ -134,31 +134,53 @@ content/                ★ ALL editable text & settings live here
 lib/locale.ts           Tiny locale helpers
 ```
 
-### Design tokens (the palette)
+### Color themes (the palette + the live theme picker)
 
-The site uses a **light, warm "wellness / longevity" palette** — cream
-surfaces, deep charcoal-green text, a sage/olive-green primary accent and a
-terracotta secondary accent. All colors live in one place: the `@theme`
-block at the top of `app/globals.css`. Change a hex value there and the
-whole site follows.
+The site ships **10 swappable color themes**. A floating palette button sits
+in the bottom corner of every page — click it, pick a theme, and the whole
+site recolors **instantly**. Your choice is saved in the browser
+(localStorage) and re-applied on the next visit with no flash. Try them all,
+then keep whichever you like; you can also set one as the permanent default.
 
-| Token family | Role | Notes |
-| ------------ | ---- | ----- |
-| `ink-*`    | Surfaces (cream → near-white) | `ink-950` = page background, `ink-900` = cards. |
-| `sand-*`   | Text (deep charcoal-green)    | `sand-100` = strongest (headings) → `sand-500` = faintest. |
-| `ember-*`  | Primary accent (sage green)   | `ember-300` is tuned dark enough to read as text on cream; `ember-400` is a vivid sage for tints/borders; `ember-600` is the button base. |
-| `clay-*`   | Secondary accent (terracotta) | Used for the highlighted hero words; readable warm orange. |
+**How it works.** Each theme is a set of CSS variables. The picker sets
+`data-theme="<id>"` on `<html>` and those variables take over. Because
+Tailwind v4 compiles colors to CSS-variable references, this re-themes
+everything (text, surfaces, accents, borders, tints, glows) live.
 
-> The token families are named after the original dark theme (`ink`/`sand`),
-> but now hold the light-palette values — so every existing utility class
-> keeps working. If you want a different mood, the fastest lever is the four
-> `ember-*` (green) and `clay-*` (terracotta) values.
+| What | Where |
+| ---- | ----- |
+| The 10 palettes (the actual colors) | `app/themes.css` — **generated**, don't hand-edit |
+| Palette source (edit here, then regenerate) | `scripts/gen-themes.mjs` → run `npm run gen:themes` |
+| The picker menu (names, preview swatches) | `content/themes.ts` |
+| Default theme + base token comments | `@theme` block in `app/globals.css` |
+| Picker UI text (button label, heading) | `themePicker` in `content/ar.ts` / `content/en.ts` |
 
-A couple of spots also reference these colors directly and are worth knowing
-about if you re-theme: the **favicon** (`app/icon.svg`), the browser
+**Token roles** (identical in every theme): `ink-*` = surfaces
+(`ink-950` page, `ink-900` cards), `sand-*` = text (`sand-100` strongest →
+`sand-500` faintest), `ember-*` = primary accent (`ember-600` button base,
+`ember-300` accent text), `clay-*` = secondary accent. There are also
+`--t-*` tokens for translucent surfaces (borders, tints, the frosted header,
+glows) — these are precomputed per theme by the generator so the build can't
+freeze them.
+
+**To tweak a theme or change the default:**
+
+1. Edit the palette in `scripts/gen-themes.mjs` (each theme is one object of
+   hex values), then run `npm run gen:themes` to rewrite `app/themes.css`.
+2. To change the default theme, set `DEFAULT_THEME` in `content/themes.ts`
+   **and** mirror that theme's base colors in the `@theme` block of
+   `app/globals.css` (so it shows before JavaScript runs).
+3. To rename a theme or change its preview dots, edit `content/themes.ts`.
+
+A few spots reference colors directly and aren't part of the live theming
+(they match the default theme): the **favicon** (`app/icon.svg`), the browser
 address-bar tint (`themeColor` in `app/[locale]/layout.tsx`), and the
-**Calendly embed** colors (passed in the iframe URL in
-`components/Booking.tsx`).
+**Calendly embed** colors (in `components/Booking.tsx`). Update those if you
+change the default.
+
+> Note: the token families are named after the site's original dark theme
+> (`ink`/`sand`), but they're purely role-based now (surface / text / accent),
+> so every theme — light or dark — uses the same names.
 
 ### RTL support
 

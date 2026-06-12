@@ -9,7 +9,7 @@ import SectionHeading from "./SectionHeading";
  */
 export default function Approach({ t }: { t: SiteContent }) {
   return (
-    <section id="approach" className="bg-ember-400/[0.06] py-24 sm:py-32">
+    <section id="approach" className="bg-tint py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           eyebrow={t.approach.eyebrow}
@@ -24,7 +24,7 @@ export default function Approach({ t }: { t: SiteContent }) {
               <li className="card flex flex-col gap-4 p-6 sm:flex-row sm:items-start sm:gap-6 sm:p-8">
                 <span
                   aria-hidden="true"
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-ember-400/40 bg-ember-400/10 text-xl font-bold text-ember-300"
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-accent bg-tint text-xl font-bold text-ember-300"
                 >
                   {i + 1}
                 </span>
@@ -45,7 +45,7 @@ export default function Approach({ t }: { t: SiteContent }) {
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           {t.approach.principles.map((principle, i) => (
             <Reveal key={principle.title} delay={i * 100}>
-              <div className="h-full rounded-2xl border border-ember-400/30 bg-gradient-to-b from-ember-400/10 to-transparent p-7 sm:p-8">
+              <div className="h-full rounded-2xl border border-accent bg-gradient-to-b from-[var(--t-tint)] to-transparent p-7 sm:p-8">
                 <h3 className="text-xl font-bold text-ember-300">
                   {principle.title}
                 </h3>

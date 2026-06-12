@@ -15,8 +15,8 @@ export default function Hero({ t }: { t: SiteContent }) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
       >
-        <div className="absolute start-1/2 top-[-20%] h-[34rem] w-[34rem] rounded-full bg-ember-400/20 blur-[120px] ltr:-translate-x-1/2 rtl:translate-x-1/2" />
-        <div className="absolute bottom-[-30%] end-[-10%] h-[28rem] w-[28rem] rounded-full bg-clay-400/15 blur-[120px]" />
+        <div className="absolute start-1/2 top-[-20%] h-[34rem] w-[34rem] rounded-full glow-primary blur-[120px] ltr:-translate-x-1/2 rtl:translate-x-1/2" />
+        <div className="absolute bottom-[-30%] end-[-10%] h-[28rem] w-[28rem] rounded-full glow-secondary blur-[120px]" />
       </div>
 
       <div className="mx-auto flex min-h-svh max-w-6xl flex-col items-center justify-center px-4 pb-20 pt-32 text-center sm:px-6">

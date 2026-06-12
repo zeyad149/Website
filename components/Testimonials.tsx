@@ -22,7 +22,7 @@ export default function Testimonials({ t }: { t: SiteContent }) {
 
         {/* Social-proof strip — the headline stats, compact. */}
         <Reveal delay={100}>
-          <dl className="mx-auto mt-10 flex max-w-3xl flex-col items-stretch justify-center gap-3 rounded-2xl border border-ember-400/25 bg-ember-400/5 p-4 text-center sm:flex-row sm:items-center sm:gap-0 sm:divide-x sm:divide-ember-400/20 sm:rtl:divide-x-reverse">
+          <dl className="mx-auto mt-10 flex max-w-3xl flex-col items-stretch justify-center gap-3 rounded-2xl border border-accent bg-tint p-4 text-center sm:flex-row sm:items-center sm:gap-0 sm:divide-x sm:divide-accent sm:rtl:divide-x-reverse">
             {t.credibility.stats.map((stat) => (
               <div key={stat.label} className="flex-1 px-4 py-1">
                 <dt className="sr-only">{stat.label}</dt>

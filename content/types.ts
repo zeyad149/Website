@@ -167,6 +167,15 @@ export interface FinalCTAContent {
   cta: string;
 }
 
+export interface ThemePickerContent {
+  /** Accessible label for the floating theme button. */
+  buttonLabel: string;
+  /** Heading at the top of the theme panel. */
+  title: string;
+  /** Short hint line under the heading. */
+  hint: string;
+}
+
 export interface SEOContent {
   /** <title> of the page (also used for Open Graph). */
   title: string;
@@ -191,4 +200,6 @@ export interface SiteContent {
   faq: FAQContent;
   finalCta: FinalCTAContent;
   footer: FooterContent;
+  /** Labels for the floating color-theme picker. */
+  themePicker: ThemePickerContent;
 }

@@ -24,7 +24,7 @@ export default function Problem({ t }: { t: SiteContent }) {
                 <div className="flex items-start gap-4">
                   <span
                     aria-hidden="true"
-                    className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ember-400/10 text-ember-300"
+                    className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-tint text-ember-300"
                   >
                     <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                       <path
@@ -55,7 +55,7 @@ export default function Problem({ t }: { t: SiteContent }) {
             <p className="text-lg leading-relaxed text-sand-300">
               {t.problem.reality}
             </p>
-            <p className="mt-8 border-t border-ember-400/30 pt-8 text-xl font-semibold leading-relaxed text-ember-300 sm:text-2xl">
+            <p className="mt-8 border-t border-accent pt-8 text-xl font-semibold leading-relaxed text-ember-300 sm:text-2xl">
               {t.problem.turn}
             </p>
           </div>

@@ -34,7 +34,7 @@ export default function Credibility({ t }: { t: SiteContent }) {
         {/* Research note + honest framing */}
         <Reveal delay={150}>
           <div className="mx-auto mt-12 max-w-3xl space-y-6">
-            <div className="rounded-2xl border border-sand-100/10 bg-ink-900 p-7 sm:p-8">
+            <div className="rounded-2xl border border-line bg-ink-900 p-7 sm:p-8">
               <p className="leading-relaxed text-sand-200">
                 {t.credibility.researchNote}
               </p>

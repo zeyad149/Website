@@ -20,7 +20,7 @@ export default function FAQ({ t }: { t: SiteContent }) {
                   <span className="text-base sm:text-lg">{item.question}</span>
                   <span
                     aria-hidden="true"
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-sand-100/15 text-ember-300 transition-transform duration-300 group-open:rotate-45"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-ember-300 transition-transform duration-300 group-open:rotate-45"
                   >
                     <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                       <path

@@ -13,7 +13,7 @@ export default function Booking({ t }: { t: SiteContent }) {
   const calendlySrc = `${siteConfig.calendlyUrl}?hide_gdpr_banner=1&background_color=fbfaf5&text_color=2b2f24&primary_color=46682a`;
 
   return (
-    <section id="booking" className="bg-ember-400/[0.06] py-24 sm:py-32">
+    <section id="booking" className="bg-tint py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           eyebrow={t.booking.eyebrow}
@@ -30,7 +30,7 @@ export default function Booking({ t }: { t: SiteContent }) {
                   <li key={i} className="flex items-start gap-3">
                     <span
                       aria-hidden="true"
-                      className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ember-400/15 text-ember-300"
+                      className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-tint-2 text-ember-300"
                     >
                       <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                         <path
@@ -48,7 +48,7 @@ export default function Booking({ t }: { t: SiteContent }) {
               </ul>
 
               {/* "It's free" reassurance */}
-              <p className="mt-8 rounded-2xl border border-ember-400/30 bg-ember-400/8 p-5 font-semibold leading-relaxed text-ember-300">
+              <p className="mt-8 rounded-2xl border border-accent bg-tint p-5 font-semibold leading-relaxed text-ember-300">
                 {t.booking.freeNote}
               </p>
             </div>
@@ -56,7 +56,7 @@ export default function Booking({ t }: { t: SiteContent }) {
 
           {/* Calendly embed */}
           <Reveal delay={100}>
-            <div className="overflow-hidden rounded-2xl border border-sand-100/10 bg-ink-900">
+            <div className="overflow-hidden rounded-2xl border border-line bg-ink-900">
               <iframe
                 src={calendlySrc}
                 title={t.booking.iframeTitle}

@@ -10,7 +10,7 @@ export default function Footer({ locale, t }: { locale: Locale; t: SiteContent }
   const location = siteConfig.contact.location[locale];
 
   return (
-    <footer className="border-t border-sand-100/10 bg-ink-900">
+    <footer className="border-t border-line bg-ink-900">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="grid gap-12 md:grid-cols-3">
           {/* Brand */}
@@ -73,7 +73,7 @@ export default function Footer({ locale, t }: { locale: Locale; t: SiteContent }
         </div>
 
         {/* Medical disclaimer — keep this. */}
-        <div className="mt-14 rounded-2xl border border-sand-100/10 bg-ink-950 p-6">
+        <div className="mt-14 rounded-2xl border border-line bg-ink-950 p-6">
           <h2 className="text-sm font-bold text-sand-300">
             {t.footer.disclaimerTitle}
           </h2>

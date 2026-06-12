@@ -1,0 +1,366 @@
+/* ════════════════════════════════════════════════════════════════════════
+   COLOR THEMES  —  GENERATED FILE. Do not edit by hand.
+   Edit palettes in scripts/gen-themes.mjs, then run: node scripts/gen-themes.mjs
+   ────────────────────────────────────────────────────────────────────────
+   The theme picker (components/ThemeSwitcher.tsx) sets data-theme="<id>" on
+   <html> and these variables take over instantly — no rebuild needed.
+
+   --color-*  base palette (surfaces=ink, text=sand, accents=ember/clay)
+   --t-*      precomputed translucent surfaces (borders, tints, overlay, glow)
+              — kept as literal 8-digit hex so the build never folds them.
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* Default-theme translucent tokens (apply before any data-theme is set;
+   base --color-* defaults live in the @theme block of globals.css). */
+:root {
+  --t-line: #232a221f;
+  --t-line-2: #232a2238;
+  --t-accent: #5a9e7c52;
+  --t-tint: #5a9e7c17;
+  --t-tint-2: #5a9e7c26;
+  --t-neutral: #232a221a;
+  --t-neutral-2: #232a2238;
+  --t-overlay: #f1f3eedb;
+  --t-glow-1: #5a9e7c33;
+  --t-glow-2: #e0876329;
+}
+
+/* ── Eucalyptus — calm spa green on warm white (DEFAULT) ── */
+[data-theme="eucalyptus"] {
+  color-scheme: light;
+    --color-ink-950: #f1f3ee;
+    --color-ink-900: #fbfcf9;
+    --color-ink-800: #e6eae0;
+    --color-ink-700: #dbe0d2;
+    --color-ink-600: #c8d1bd;
+    --color-sand-100: #232a22;
+    --color-sand-200: #333b31;
+    --color-sand-300: #474f43;
+    --color-sand-400: #5c6356;
+    --color-sand-500: #79806f;
+    --color-ember-300: #3f7a5f;
+    --color-ember-400: #5a9e7c;
+    --color-ember-500: #3c7a5d;
+    --color-ember-600: #2f6149;
+    --color-clay-300: #f0a98a;
+    --color-clay-400: #e08763;
+    --color-clay-500: #c25f3d;
+    --color-clay-600: #9c4a2e;
+    --color-on-accent: #f5f8f2;
+  --t-line: #232a221f;
+  --t-line-2: #232a2238;
+  --t-accent: #5a9e7c52;
+  --t-tint: #5a9e7c17;
+  --t-tint-2: #5a9e7c26;
+  --t-neutral: #232a221a;
+  --t-neutral-2: #232a2238;
+  --t-overlay: #f1f3eedb;
+  --t-glow-1: #5a9e7c33;
+  --t-glow-2: #e0876329;
+}
+
+/* ── Sage & Cream — warm cream, olive sage, terracotta ── */
+[data-theme="sage"] {
+  color-scheme: light;
+    --color-ink-950: #f4f1e8;
+    --color-ink-900: #fdfcf7;
+    --color-ink-800: #ece6d6;
+    --color-ink-700: #e2dbc8;
+    --color-ink-600: #d3c9b2;
+    --color-sand-100: #2a2c20;
+    --color-sand-200: #3a3c2d;
+    --color-sand-300: #4f5240;
+    --color-sand-400: #646753;
+    --color-sand-500: #7f8169;
+    --color-ember-300: #5a7a2e;
+    --color-ember-400: #7fa24a;
+    --color-ember-500: #5f8233;
+    --color-ember-600: #4a6826;
+    --color-clay-300: #e6a973;
+    --color-clay-400: #d4823f;
+    --color-clay-500: #b15f22;
+    --color-clay-600: #8d4916;
+    --color-on-accent: #f6f4ea;
+  --t-line: #2a2c201f;
+  --t-line-2: #2a2c2038;
+  --t-accent: #7fa24a52;
+  --t-tint: #7fa24a17;
+  --t-tint-2: #7fa24a26;
+  --t-neutral: #2a2c201a;
+  --t-neutral-2: #2a2c2038;
+  --t-overlay: #f4f1e8db;
+  --t-glow-1: #7fa24a33;
+  --t-glow-2: #d4823f29;
+}
+
+/* ── Clay & Linen — warm linen, terracotta primary, sage secondary ── */
+[data-theme="clay"] {
+  color-scheme: light;
+    --color-ink-950: #f3eee6;
+    --color-ink-900: #fcf8f1;
+    --color-ink-800: #ebe3d6;
+    --color-ink-700: #e1d7c6;
+    --color-ink-600: #d2c4ad;
+    --color-sand-100: #2d271f;
+    --color-sand-200: #3d362c;
+    --color-sand-300: #534a3d;
+    --color-sand-400: #685e4e;
+    --color-sand-500: #847864;
+    --color-ember-300: #b65a31;
+    --color-ember-400: #cf7440;
+    --color-ember-500: #b15a2c;
+    --color-ember-600: #934821;
+    --color-clay-300: #9fb37a;
+    --color-clay-400: #7f9a55;
+    --color-clay-500: #5f7a37;
+    --color-clay-600: #4b6128;
+    --color-on-accent: #f7f1e8;
+  --t-line: #2d271f1f;
+  --t-line-2: #2d271f38;
+  --t-accent: #cf744052;
+  --t-tint: #cf744017;
+  --t-tint-2: #cf744026;
+  --t-neutral: #2d271f1a;
+  --t-neutral-2: #2d271f38;
+  --t-overlay: #f3eee6db;
+  --t-glow-1: #cf744033;
+  --t-glow-2: #7f9a5529;
+}
+
+/* ── Ocean & Sand — warm sand, deep teal, coral ── */
+[data-theme="ocean"] {
+  color-scheme: light;
+    --color-ink-950: #f1efe7;
+    --color-ink-900: #fbfaf4;
+    --color-ink-800: #e7e3d6;
+    --color-ink-700: #dcd7c6;
+    --color-ink-600: #cdc6b0;
+    --color-sand-100: #232825;
+    --color-sand-200: #333b37;
+    --color-sand-300: #485049;
+    --color-sand-400: #5c655d;
+    --color-sand-500: #788177;
+    --color-ember-300: #0f7d80;
+    --color-ember-400: #169a9c;
+    --color-ember-500: #0d787a;
+    --color-ember-600: #0a5f61;
+    --color-clay-300: #f0a085;
+    --color-clay-400: #e27a5c;
+    --color-clay-500: #c25738;
+    --color-clay-600: #9c4528;
+    --color-on-accent: #f2f9f8;
+  --t-line: #2328251f;
+  --t-line-2: #23282538;
+  --t-accent: #169a9c52;
+  --t-tint: #169a9c17;
+  --t-tint-2: #169a9c26;
+  --t-neutral: #2328251a;
+  --t-neutral-2: #23282538;
+  --t-overlay: #f1efe7db;
+  --t-glow-1: #169a9c33;
+  --t-glow-2: #e27a5c29;
+}
+
+/* ── Blush & Plum — soft warm white, plum, dusty rose ── */
+[data-theme="blush"] {
+  color-scheme: light;
+    --color-ink-950: #f5f0ee;
+    --color-ink-900: #fdf9f8;
+    --color-ink-800: #ece2e0;
+    --color-ink-700: #e2d6d3;
+    --color-ink-600: #d3c2bf;
+    --color-sand-100: #2a2227;
+    --color-sand-200: #3a3036;
+    --color-sand-300: #4f4349;
+    --color-sand-400: #64565d;
+    --color-sand-500: #807079;
+    --color-ember-300: #8a3d6b;
+    --color-ember-400: #a8527f;
+    --color-ember-500: #863a66;
+    --color-ember-600: #6d2f53;
+    --color-clay-300: #e6a0a8;
+    --color-clay-400: #d27c86;
+    --color-clay-500: #b25a64;
+    --color-clay-600: #8f4650;
+    --color-on-accent: #f9f0f4;
+  --t-line: #2a22271f;
+  --t-line-2: #2a222738;
+  --t-accent: #a8527f52;
+  --t-tint: #a8527f17;
+  --t-tint-2: #a8527f26;
+  --t-neutral: #2a22271a;
+  --t-neutral-2: #2a222738;
+  --t-overlay: #f5f0eedb;
+  --t-glow-1: #a8527f33;
+  --t-glow-2: #d27c8629;
+}
+
+/* ── Honey & Stone — greige stone, honey bronze, sage ── */
+[data-theme="honey"] {
+  color-scheme: light;
+    --color-ink-950: #f1efe9;
+    --color-ink-900: #faf9f4;
+    --color-ink-800: #e6e2d8;
+    --color-ink-700: #dcd6c9;
+    --color-ink-600: #cbc3b1;
+    --color-sand-100: #28261f;
+    --color-sand-200: #38352c;
+    --color-sand-300: #4d4a3f;
+    --color-sand-400: #625e50;
+    --color-sand-500: #7d786a;
+    --color-ember-300: #9a6b1f;
+    --color-ember-400: #c08a2e;
+    --color-ember-500: #9c6e1c;
+    --color-ember-600: #7d5715;
+    --color-clay-300: #9bb07e;
+    --color-clay-400: #7c965a;
+    --color-clay-500: #5e773c;
+    --color-clay-600: #495e2e;
+    --color-on-accent: #faf6ec;
+  --t-line: #28261f1f;
+  --t-line-2: #28261f38;
+  --t-accent: #c08a2e52;
+  --t-tint: #c08a2e17;
+  --t-tint-2: #c08a2e26;
+  --t-neutral: #28261f1a;
+  --t-neutral-2: #28261f38;
+  --t-overlay: #f1efe9db;
+  --t-glow-1: #c08a2e33;
+  --t-glow-2: #7c965a29;
+}
+
+/* ── Slate & Sky — cool light grey-blue, deep indigo, warm amber ── */
+[data-theme="slate"] {
+  color-scheme: light;
+    --color-ink-950: #eef0f3;
+    --color-ink-900: #fafbfc;
+    --color-ink-800: #e2e6ec;
+    --color-ink-700: #d6dbe3;
+    --color-ink-600: #c2c9d4;
+    --color-sand-100: #1f242b;
+    --color-sand-200: #2e3640;
+    --color-sand-300: #434c57;
+    --color-sand-400: #56606c;
+    --color-sand-500: #727c89;
+    --color-ember-300: #3a5bb0;
+    --color-ember-400: #4f73cf;
+    --color-ember-500: #39579f;
+    --color-ember-600: #2c4683;
+    --color-clay-300: #f0bf72;
+    --color-clay-400: #e0a23f;
+    --color-clay-500: #bd7f1f;
+    --color-clay-600: #976416;
+    --color-on-accent: #f3f6fb;
+  --t-line: #1f242b1f;
+  --t-line-2: #1f242b38;
+  --t-accent: #4f73cf52;
+  --t-tint: #4f73cf17;
+  --t-tint-2: #4f73cf26;
+  --t-neutral: #1f242b1a;
+  --t-neutral-2: #1f242b38;
+  --t-overlay: #eef0f3db;
+  --t-glow-1: #4f73cf33;
+  --t-glow-2: #e0a23f29;
+}
+
+/* ── Midnight Sage — deep charcoal-green, bright sage, warm sand (DARK) ── */
+[data-theme="midnight"] {
+  color-scheme: dark;
+    --color-ink-950: #12160f;
+    --color-ink-900: #1a1f16;
+    --color-ink-800: #232a1d;
+    --color-ink-700: #2f3727;
+    --color-ink-600: #44503a;
+    --color-sand-100: #f0f2e9;
+    --color-sand-200: #dfe3d4;
+    --color-sand-300: #c4cbb5;
+    --color-sand-400: #9aa389;
+    --color-sand-500: #79826a;
+    --color-ember-300: #9fd48a;
+    --color-ember-400: #7fc065;
+    --color-ember-500: #6fb456;
+    --color-ember-600: #5aa544;
+    --color-clay-300: #f0c089;
+    --color-clay-400: #e3a45f;
+    --color-clay-500: #d18a40;
+    --color-clay-600: #b06f2c;
+    --color-on-accent: #11200c;
+  --t-line: #f0f2e91f;
+  --t-line-2: #f0f2e938;
+  --t-accent: #7fc06552;
+  --t-tint: #7fc06517;
+  --t-tint-2: #7fc06526;
+  --t-neutral: #f0f2e91a;
+  --t-neutral-2: #f0f2e938;
+  --t-overlay: #12160fdb;
+  --t-glow-1: #7fc06533;
+  --t-glow-2: #e3a45f29;
+}
+
+/* ── Espresso & Gold — deep warm brown, gold, cream (DARK) ── */
+[data-theme="espresso"] {
+  color-scheme: dark;
+    --color-ink-950: #15110c;
+    --color-ink-900: #1d1812;
+    --color-ink-800: #271f17;
+    --color-ink-700: #33291f;
+    --color-ink-600: #4a3c2c;
+    --color-sand-100: #f5efe3;
+    --color-sand-200: #e6dccb;
+    --color-sand-300: #cdbfa8;
+    --color-sand-400: #a08f76;
+    --color-sand-500: #7d6e58;
+    --color-ember-300: #f0c474;
+    --color-ember-400: #e3aa43;
+    --color-ember-500: #d2962f;
+    --color-ember-600: #c08526;
+    --color-clay-300: #e9a986;
+    --color-clay-400: #d6855b;
+    --color-clay-500: #c06c40;
+    --color-clay-600: #a0552e;
+    --color-on-accent: #1a130a;
+  --t-line: #f5efe31f;
+  --t-line-2: #f5efe338;
+  --t-accent: #e3aa4352;
+  --t-tint: #e3aa4317;
+  --t-tint-2: #e3aa4326;
+  --t-neutral: #f5efe31a;
+  --t-neutral-2: #f5efe338;
+  --t-overlay: #15110cdb;
+  --t-glow-1: #e3aa4333;
+  --t-glow-2: #d6855b29;
+}
+
+/* ── Forest Noir — very deep green-black, emerald, warm amber (DARK) ── */
+[data-theme="forest"] {
+  color-scheme: dark;
+    --color-ink-950: #0c130f;
+    --color-ink-900: #121b15;
+    --color-ink-800: #19251c;
+    --color-ink-700: #243325;
+    --color-ink-600: #38493a;
+    --color-sand-100: #eaf1ea;
+    --color-sand-200: #d4e0d5;
+    --color-sand-300: #b3c4b4;
+    --color-sand-400: #8a9b8b;
+    --color-sand-500: #6a7a6b;
+    --color-ember-300: #5fd39b;
+    --color-ember-400: #3cc084;
+    --color-ember-500: #2fae75;
+    --color-ember-600: #24985f;
+    --color-clay-300: #f0c685;
+    --color-clay-400: #e2a857;
+    --color-clay-500: #cf8e3a;
+    --color-clay-600: #ad7228;
+    --color-on-accent: #06160d;
+  --t-line: #eaf1ea1f;
+  --t-line-2: #eaf1ea38;
+  --t-accent: #3cc08452;
+  --t-tint: #3cc08417;
+  --t-tint-2: #3cc08426;
+  --t-neutral: #eaf1ea1a;
+  --t-neutral-2: #eaf1ea38;
+  --t-overlay: #0c130fdb;
+  --t-glow-1: #3cc08433;
+  --t-glow-2: #e2a85729;
+}

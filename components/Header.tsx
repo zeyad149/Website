@@ -33,7 +33,7 @@ export default function Header({ locale, t }: HeaderProps) {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         scrolled || menuOpen
-          ? "border-b border-sand-100/10 bg-ink-950/85 backdrop-blur-md"
+          ? "border-b border-line bg-overlay backdrop-blur-md"
           : "border-b border-transparent bg-transparent"
       }`}
     >
@@ -65,7 +65,7 @@ export default function Header({ locale, t }: HeaderProps) {
           <Link
             href={`/${otherLocale(locale)}`}
             lang={otherLocale(locale)}
-            className="rounded-full border border-sand-100/20 px-3.5 py-1.5 text-sm font-semibold text-sand-200 transition-colors hover:border-ember-400 hover:text-ember-300"
+            className="rounded-full border border-line-2 px-3.5 py-1.5 text-sm font-semibold text-sand-200 transition-colors hover:border-ember-400 hover:text-ember-300"
           >
             {t.nav.languageToggle}
           </Link>
@@ -77,7 +77,7 @@ export default function Header({ locale, t }: HeaderProps) {
           {/* Mobile menu button */}
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-sand-100/20 text-sand-100 lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line-2 text-sand-100 lg:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={t.nav.menuLabel}
@@ -115,7 +115,7 @@ export default function Header({ locale, t }: HeaderProps) {
         <nav
           id="mobile-menu"
           aria-label={t.nav.menuLabel}
-          className="border-t border-sand-100/10 bg-ink-950/95 px-4 pb-6 pt-3 backdrop-blur-md lg:hidden"
+          className="border-t border-line bg-overlay px-4 pb-6 pt-3 backdrop-blur-md lg:hidden"
         >
           <ul className="flex flex-col">
             {t.nav.links.map((link) => (
@@ -123,7 +123,7 @@ export default function Header({ locale, t }: HeaderProps) {
                 <a
                   href={link.href}
                   onClick={closeMenu}
-                  className="block border-b border-sand-100/5 py-3.5 text-base font-medium text-sand-200 transition-colors hover:text-ember-300"
+                  className="block border-b border-line py-3.5 text-base font-medium text-sand-200 transition-colors hover:text-ember-300"
                 >
                   {link.label}
                 </a>

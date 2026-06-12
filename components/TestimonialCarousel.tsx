@@ -77,7 +77,7 @@ export default function TestimonialCarousel({ t }: { t: SiteContent }) {
               aria-current={i === active}
               onClick={() => goTo(i)}
               className={`h-2 rounded-full transition-all duration-300 ${
-                i === active ? "w-6 bg-ember-400" : "w-2 bg-sand-100/25"
+                i === active ? "w-6 bg-ember-400" : "w-2 bg-neutral-2"
               }`}
             />
           ))}
@@ -110,7 +110,7 @@ function CarouselButton({
       aria-label={label}
       onClick={onClick}
       disabled={disabled}
-      className="flex h-10 w-10 items-center justify-center rounded-full border border-sand-100/20 text-sand-200 transition-colors hover:border-ember-400 hover:text-ember-300 disabled:opacity-30"
+      className="flex h-10 w-10 items-center justify-center rounded-full border border-line-2 text-sand-200 transition-colors hover:border-ember-400 hover:text-ember-300 disabled:opacity-30"
     >
       {/* Chevron flips automatically in RTL via -scale-x-100. */}
       <svg
@@ -140,7 +140,7 @@ function TestimonialCard({ item, t }: { item: Testimonial; t: SiteContent }) {
     <article className="card flex h-full flex-col p-6 sm:p-7">
       {/* Placeholder badge — remove once this card holds a real client
           story (see "Replacing the testimonials" in the README). */}
-      <p className="mb-4 inline-flex self-start rounded-full bg-sand-100/10 px-3 py-1 text-[11px] font-semibold tracking-wide text-sand-400">
+      <p className="mb-4 inline-flex self-start rounded-full bg-neutral px-3 py-1 text-[11px] font-semibold tracking-wide text-sand-400">
         {labels.placeholderNote}
       </p>
 
@@ -157,7 +157,7 @@ function TestimonialCard({ item, t }: { item: Testimonial; t: SiteContent }) {
         ) : (
           <span
             aria-hidden="true"
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-ember-400/40 bg-ember-400/10 text-lg font-bold text-ember-300"
+            className="flex h-12 w-12 items-center justify-center rounded-full border border-accent bg-tint text-lg font-bold text-ember-300"
           >
             {item.name.trim().charAt(0)}
           </span>
@@ -173,7 +173,7 @@ function TestimonialCard({ item, t }: { item: Testimonial; t: SiteContent }) {
       </blockquote>
 
       {/* Before → after framing */}
-      <div className="mt-5 space-y-3 border-t border-sand-100/10 pt-5">
+      <div className="mt-5 space-y-3 border-t border-line pt-5">
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-sand-500">
             {labels.beforeLabel}
@@ -182,7 +182,7 @@ function TestimonialCard({ item, t }: { item: Testimonial; t: SiteContent }) {
             {item.before}
           </p>
         </div>
-        <div className="rounded-xl bg-ember-400/8 p-3">
+        <div className="rounded-xl bg-tint p-3">
           <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ember-300">
             {/* Forward arrow — flips automatically in RTL. */}
             <svg
@@ -238,7 +238,7 @@ function TestimonialCard({ item, t }: { item: Testimonial; t: SiteContent }) {
       {/* Optional video testimonial slot — appears once `videoUrl` is set
           on this card in the content file. */}
       {item.videoUrl ? (
-        <div className="mt-5 overflow-hidden rounded-xl border border-sand-100/10">
+        <div className="mt-5 overflow-hidden rounded-xl border border-line">
           <iframe
             src={item.videoUrl}
             title={`${labels.videoPlaceholderLabel} — ${item.name}`}

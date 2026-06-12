@@ -268,6 +268,12 @@ export const en: SiteContent = {
     cta: "Book your free call now",
   },
 
+  themePicker: {
+    buttonLabel: "Change site colors",
+    title: "Choose a color theme",
+    hint: "Try them out — the site changes instantly and your choice is saved.",
+  },
+
   footer: {
     tagline: "Online coaching for disc & lower-back pain — from Dubai to anywhere in the world.",
     contactTitle: "Get in touch",
