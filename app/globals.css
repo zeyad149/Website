@@ -3,27 +3,45 @@
 /* ──────────────────────────────────────────────────────────────────────────
    DESIGN TOKENS — the site's palette & fonts.
    Tweak colors here and the whole site updates.
-   "ink"  = deep warm dark tones (backgrounds)
-   "sand" = warm light tones (text)
-   "ember" = the amber accent color (buttons, highlights)
+
+   This is a LIGHT, warm "wellness / longevity" palette:
+     "ink"   = warm cream SURFACES (page background, cards). ink-950 is the
+               page base; higher-contrast surfaces (cards) sit a touch brighter.
+     "sand"  = deep charcoal-green TEXT. sand-100 is the strongest (headings),
+               sand-500 the faintest (decorative).
+     "ember" = the SAGE / olive-green primary accent (buttons, highlights).
+               ember-300 is tuned dark enough to read as text on cream;
+               ember-400 is a vivid sage for tints/borders; 500/600 go deeper.
+     "clay"  = the TERRACOTTA secondary accent (warm highlighted words).
+   (The names come from the original dark theme; only the values changed, so
+   every existing utility class keeps working — now in the light palette.)
    ────────────────────────────────────────────────────────────────────────── */
 @theme {
-  --color-ink-950: #14100c;
-  --color-ink-900: #1b1612;
-  --color-ink-800: #251e17;
-  --color-ink-700: #33291f;
-  --color-ink-600: #4a3c2e;
+  /* Surfaces — warm cream → near-white (ink-950 = page, ink-900 = cards). */
+  --color-ink-950: #f4f1e8;
+  --color-ink-900: #fbfaf5;
+  --color-ink-800: #ece6d8;
+  --color-ink-700: #e3dccb;
+  --color-ink-600: #d6ccb6;
 
-  --color-sand-100: #f5efe6;
-  --color-sand-200: #e9dfd0;
-  --color-sand-300: #d4c6b1;
-  --color-sand-400: #b0a18b;
-  --color-sand-500: #8d7f6a;
+  /* Text — deep charcoal-green (sand-100 strongest → sand-500 faintest). */
+  --color-sand-100: #2b2f24;
+  --color-sand-200: #3a3f30;
+  --color-sand-300: #4f5441;
+  --color-sand-400: #61664f;
+  --color-sand-500: #7c8168;
 
-  --color-ember-300: #f3c98c;
-  --color-ember-400: #e9ab55;
-  --color-ember-500: #db8f33;
-  --color-ember-600: #b86f1f;
+  /* Primary accent — sage / olive green. */
+  --color-ember-300: #50762f; /* readable as accent TEXT on cream */
+  --color-ember-400: #76a049; /* vivid — tints, borders, decorative */
+  --color-ember-500: #5b8235; /* deeper — button hover, gradients */
+  --color-ember-600: #46682a; /* deepest — primary button base */
+
+  /* Secondary accent — terracotta (warm highlighted words). */
+  --color-clay-300: #e3a36a;
+  --color-clay-400: #cf7d3e;
+  --color-clay-500: #b05f24;
+  --color-clay-600: #8f4a18;
 
   /* Font stacks — the actual font files are loaded in app/[locale]/layout.tsx */
   --font-arabic: var(--font-ibm-plex-arabic), "Tajawal", system-ui, sans-serif;
@@ -68,6 +86,14 @@ html[lang="ar"] {
   color: var(--color-ink-950);
 }
 
+/* Subtle warm vignette so the cream page never feels flat. */
+body {
+  background-image:
+    radial-gradient(60rem 40rem at 50% -10%, rgb(118 160 73 / 0.07), transparent 60%),
+    radial-gradient(50rem 40rem at 100% 100%, rgb(207 125 62 / 0.06), transparent 55%);
+  background-attachment: fixed;
+}
+
 /* Anchored sections stop below the sticky header. */
 section[id] {
   scroll-margin-top: 5.5rem;
@@ -76,14 +102,14 @@ section[id] {
 /* ── Reusable component classes ───────────────────────────────────────── */
 
 @layer components {
-  /* Primary call-to-action button (amber). */
+  /* Primary call-to-action button — deep sage with cream text (high contrast). */
   .btn-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     border-radius: 9999px;
-    background-color: var(--color-ember-400);
+    background-color: var(--color-ember-600);
     padding: 0.875rem 2rem;
     font-weight: 700;
     color: var(--color-ink-950);
@@ -91,15 +117,15 @@ section[id] {
       background-color 200ms ease,
       transform 200ms ease,
       box-shadow 200ms ease;
-    box-shadow: 0 8px 30px -10px rgb(233 171 85 / 0.45);
+    box-shadow: 0 10px 28px -12px rgb(70 104 42 / 0.5);
   }
   .btn-primary:hover {
-    background-color: var(--color-ember-300);
+    background-color: var(--color-ember-500);
     transform: translateY(-2px);
-    box-shadow: 0 14px 40px -10px rgb(233 171 85 / 0.55);
+    box-shadow: 0 16px 38px -12px rgb(70 104 42 / 0.55);
   }
   .btn-primary:focus-visible {
-    outline: 2px solid var(--color-ember-300);
+    outline: 2px solid var(--color-ember-600);
     outline-offset: 3px;
   }
 
@@ -110,7 +136,7 @@ section[id] {
     justify-content: center;
     gap: 0.5rem;
     border-radius: 9999px;
-    border: 1px solid color-mix(in srgb, var(--color-sand-100) 25%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-sand-100) 28%, transparent);
     padding: 0.875rem 2rem;
     font-weight: 600;
     color: var(--color-sand-100);
@@ -119,11 +145,12 @@ section[id] {
       background-color 200ms ease;
   }
   .btn-ghost:hover {
-    border-color: var(--color-ember-400);
-    background-color: color-mix(in srgb, var(--color-ember-400) 8%, transparent);
+    border-color: var(--color-ember-500);
+    color: var(--color-ember-300);
+    background-color: color-mix(in srgb, var(--color-ember-400) 10%, transparent);
   }
   .btn-ghost:focus-visible {
-    outline: 2px solid var(--color-ember-300);
+    outline: 2px solid var(--color-ember-600);
     outline-offset: 3px;
   }
 
@@ -133,19 +160,20 @@ section[id] {
     align-items: center;
     gap: 0.5rem;
     border-radius: 9999px;
-    border: 1px solid color-mix(in srgb, var(--color-ember-400) 35%, transparent);
-    background-color: color-mix(in srgb, var(--color-ember-400) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-ember-400) 45%, transparent);
+    background-color: color-mix(in srgb, var(--color-ember-400) 12%, transparent);
     padding: 0.375rem 1rem;
     font-size: 0.8125rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--color-ember-300);
   }
 
-  /* Card surface used across sections. */
+  /* Card surface used across sections — white on cream, with a soft lift. */
   .card {
     border-radius: 1.25rem;
-    border: 1px solid color-mix(in srgb, var(--color-sand-100) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-sand-100) 12%, transparent);
     background-color: var(--color-ink-900);
+    box-shadow: 0 1px 2px rgb(43 47 36 / 0.04), 0 12px 30px -18px rgb(43 47 36 / 0.18);
   }
 }
 

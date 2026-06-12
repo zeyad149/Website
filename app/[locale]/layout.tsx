@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Arabic, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import { dirFor, getContent, isLocale, locales } from "@/lib/locale";
@@ -23,6 +23,11 @@ const latinFont = Manrope({
   variable: "--font-manrope",
   display: "swap",
 });
+
+/** Tints the mobile browser UI (address bar) to match the cream background. */
+export const viewport: Viewport = {
+  themeColor: "#f4f1e8",
+};
 
 /** Pre-render the Arabic and English versions at build time. */
 export function generateStaticParams() {

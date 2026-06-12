@@ -134,11 +134,31 @@ content/                ★ ALL editable text & settings live here
 lib/locale.ts           Tiny locale helpers
 ```
 
-### Design tokens
+### Design tokens (the palette)
 
-Colors live at the top of `app/globals.css` (`@theme` block):
-`ink` (dark backgrounds), `sand` (warm text), `ember` (amber accent).
-Change a hex value there and the whole site follows.
+The site uses a **light, warm "wellness / longevity" palette** — cream
+surfaces, deep charcoal-green text, a sage/olive-green primary accent and a
+terracotta secondary accent. All colors live in one place: the `@theme`
+block at the top of `app/globals.css`. Change a hex value there and the
+whole site follows.
+
+| Token family | Role | Notes |
+| ------------ | ---- | ----- |
+| `ink-*`    | Surfaces (cream → near-white) | `ink-950` = page background, `ink-900` = cards. |
+| `sand-*`   | Text (deep charcoal-green)    | `sand-100` = strongest (headings) → `sand-500` = faintest. |
+| `ember-*`  | Primary accent (sage green)   | `ember-300` is tuned dark enough to read as text on cream; `ember-400` is a vivid sage for tints/borders; `ember-600` is the button base. |
+| `clay-*`   | Secondary accent (terracotta) | Used for the highlighted hero words; readable warm orange. |
+
+> The token families are named after the original dark theme (`ink`/`sand`),
+> but now hold the light-palette values — so every existing utility class
+> keeps working. If you want a different mood, the fastest lever is the four
+> `ember-*` (green) and `clay-*` (terracotta) values.
+
+A couple of spots also reference these colors directly and are worth knowing
+about if you re-theme: the **favicon** (`app/icon.svg`), the browser
+address-bar tint (`themeColor` in `app/[locale]/layout.tsx`), and the
+**Calendly embed** colors (passed in the iframe URL in
+`components/Booking.tsx`).
 
 ### RTL support
 

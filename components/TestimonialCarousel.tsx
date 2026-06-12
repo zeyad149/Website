@@ -183,7 +183,7 @@ function TestimonialCard({ item, t }: { item: Testimonial; t: SiteContent }) {
           </p>
         </div>
         <div className="rounded-xl bg-ember-400/8 p-3">
-          <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ember-400">
+          <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ember-300">
             {/* Forward arrow — flips automatically in RTL. */}
             <svg
               width="14"

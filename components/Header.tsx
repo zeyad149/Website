@@ -143,11 +143,11 @@ export default function Header({ locale, t }: HeaderProps) {
 function BrandMark() {
   return (
     <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
-      <rect width="64" height="64" rx="14" className="fill-ink-800" />
-      <rect x="24" y="10" width="16" height="9" rx="4.5" className="fill-ember-400" opacity="0.45" />
-      <rect x="22" y="23" width="20" height="9" rx="4.5" className="fill-ember-400" opacity="0.7" />
-      <rect x="20" y="36" width="24" height="9" rx="4.5" className="fill-ember-400" opacity="0.9" />
-      <rect x="18" y="49" width="28" height="9" rx="4.5" className="fill-ember-400" />
+      <rect width="64" height="64" rx="14" className="fill-ember-600" />
+      <rect x="24" y="10" width="16" height="9" rx="4.5" className="fill-ink-950" opacity="0.5" />
+      <rect x="22" y="23" width="20" height="9" rx="4.5" className="fill-ink-950" opacity="0.7" />
+      <rect x="20" y="36" width="24" height="9" rx="4.5" className="fill-ink-950" opacity="0.85" />
+      <rect x="18" y="49" width="28" height="9" rx="4.5" className="fill-ink-950" />
     </svg>
   );
 }

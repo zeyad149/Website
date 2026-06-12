@@ -22,7 +22,7 @@ export default function Credibility({ t }: { t: SiteContent }) {
           {t.credibility.stats.map((stat, i) => (
             <Reveal key={stat.label} delay={i * 100}>
               <div className="card h-full p-8 text-center">
-                <p className="bg-gradient-to-b from-ember-300 to-ember-500 bg-clip-text text-5xl font-bold text-transparent sm:text-6xl">
+                <p className="bg-gradient-to-b from-ember-400 to-ember-600 bg-clip-text text-5xl font-bold text-transparent sm:text-6xl">
                   {stat.value}
                 </p>
                 <p className="mt-4 leading-relaxed text-sand-300">{stat.label}</p>
