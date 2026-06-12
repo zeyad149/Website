@@ -167,6 +167,22 @@ export interface FinalCTAContent {
   cta: string;
 }
 
+export interface SpineContent {
+  /** Accessible name of the spine progress rail (a <nav> landmark). */
+  railLabel: string;
+  /**
+   * Stops on the spine progress rail, top (hero) to bottom (FAQ).
+   * Each links to a section id and lights up as the visitor passes it.
+   */
+  nodes: { href: string; label: string }[];
+  /** Labels shown inside the five lumbar vertebrae (Stage 1 → L1 … Stage 5 → L5). */
+  vertebraLabels: string[];
+  /** Caption under the lumbar spine figure in the approach section. */
+  lumbarCaption: string;
+  /** Caption under the sacrum ("the foundation") figure in the credibility section. */
+  sacrumCaption: string;
+}
+
 export interface SEOContent {
   /** <title> of the page (also used for Open Graph). */
   title: string;
@@ -190,5 +206,7 @@ export interface SiteContent {
   booking: BookingContent;
   faq: FAQContent;
   finalCta: FinalCTAContent;
+  /** Labels for the decorative "scroll down the spine" experience. */
+  spine: SpineContent;
   footer: FooterContent;
 }

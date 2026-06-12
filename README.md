@@ -134,6 +134,47 @@ content/                ★ ALL editable text & settings live here
 lib/locale.ts           Tiny locale helpers
 ```
 
+### The spine scroll system
+
+The page reads as a journey **down a human spine** — pain at the top,
+strength at the bottom. It is a *progressive enhancement*: the content is
+identical with it on or off.
+
+| Piece | Where | What it does |
+| ----- | ----- | ------------ |
+| Progress rail | `components/spine/SpineRail.tsx` | Thin fixed track on the inline-start edge (mirrors in RTL). Fills red→gold as you scroll; a glowing node travels down it. On `md+` each stop is a clickable link to its section; on phones it's a slim non-interactive indicator. |
+| Cervical segment | `components/spine/DecorativeSpine.tsx` (in `Hero`) | Tense top of the spine with a pulsing red node at C1. |
+| Thoracic segment | same (in `Problem`) | Guarded, tight, dim column (wide screens only). |
+| **Lumbar journey** | `components/spine/LumbarJourney.tsx` (in `Approach`) | The centerpiece: Stage 1→L1 … Stage 5→L5. On desktop a lumbar figure pins gently (CSS `position: sticky` — scrolling is never hijacked) while the stage cards scroll past; each card lights its vertebra, colors running inflamed-red→gold. A node travels the cord, scrubbed to scroll. On mobile every card has its own mini-vertebra badge that lights the same way. |
+| Sacrum | `DecorativeSpine` (in `Credibility`) | "The foundation" — calm gold base; the stats count up on reveal (`CountUpStat.tsx`). |
+| SVG primitive | `components/spine/SpineColumn.tsx` | Every vertebra is its own `<g class="vtb">` with its target color in `--v-color`; lighting one up is just toggling the `is-lit` class. The cord draws in via `stroke-dashoffset` (`pathLength=1`). |
+
+**Tuning it:**
+
+- **Colors** — the pain→strength stops live in `components/spine/palette.ts`
+  (built from the tokens in `globals.css`; `--color-inflamed-*` is the
+  restrained red used only at the top).
+- **Rail stops & labels** — `spine.nodes` in `content/ar.ts` / `content/en.ts`;
+  vertebra labels and figure captions are in the same `spine` block.
+- **When a stage lights up** — the `start: "top 62%"` line in
+  `LumbarJourney.tsx` (lower % = lights later).
+- **Draw-in feel** — durations/eases in `DecorativeSpine.tsx`.
+
+**Guarantees (by design):**
+
+- `prefers-reduced-motion`: no spine animation at all — figures render fully
+  drawn and lit, the traveling nodes are hidden, and the site falls back to
+  its static reveals. (The rail still tracks scroll position 1:1, like a
+  scrollbar — no autonomous motion.)
+- **No JS**: every figure server-renders in its calm final state; nothing
+  is hidden behind JavaScript.
+- **Performance**: GSAP + ScrollTrigger load as one lazy code-split chunk
+  after hydration (the rail itself is plain rAF, so it works instantly);
+  all per-frame updates are transform / clip-path / stroke-dashoffset.
+- **Accessibility**: every figure is `aria-hidden` decoration; the rail is a
+  labelled `<nav>` whose links are real anchors; stat count-ups keep the
+  real value for screen readers.
+
 ### Design tokens
 
 Colors live at the top of `app/globals.css` (`@theme` block):

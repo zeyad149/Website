@@ -1,11 +1,14 @@
 import type { SiteContent } from "@/content/types";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
+import DecorativeSpine from "./spine/DecorativeSpine";
+import CountUpStat from "./spine/CountUpStat";
 
 /**
  * Why this works — headline stats (from content/site.ts), a short research
  * note (keep the [citation] placeholder until a real reference is added),
- * and an honest word about doctors & physios.
+ * and an honest word about doctors & physios. In the spine journey this is
+ * the sacrum — "the foundation" — and the stats count up on reveal.
  */
 export default function Credibility({ t }: { t: SiteContent }) {
   return (
@@ -17,13 +20,23 @@ export default function Credibility({ t }: { t: SiteContent }) {
           intro={t.credibility.intro}
         />
 
-        {/* Headline stats */}
-        <div className="mt-14 grid gap-4 sm:grid-cols-3">
+        {/* The sacrum — the base of the spine, calm and gold. */}
+        <Reveal delay={80}>
+          <figure className="mx-auto mt-12 flex max-w-xs flex-col items-center gap-3 text-center">
+            <DecorativeSpine variant="sacrum" className="w-24" />
+            <figcaption className="text-sm leading-relaxed text-sand-400">
+              {t.spine.sacrumCaption}
+            </figcaption>
+          </figure>
+        </Reveal>
+
+        {/* Headline stats — counting up as they reveal. */}
+        <div className="mt-12 grid gap-4 sm:grid-cols-3">
           {t.credibility.stats.map((stat, i) => (
             <Reveal key={stat.label} delay={i * 100}>
               <div className="card h-full p-8 text-center">
                 <p className="bg-gradient-to-b from-ember-300 to-ember-500 bg-clip-text text-5xl font-bold text-transparent sm:text-6xl">
-                  {stat.value}
+                  <CountUpStat value={stat.value} />
                 </p>
                 <p className="mt-4 leading-relaxed text-sand-300">{stat.label}</p>
               </div>

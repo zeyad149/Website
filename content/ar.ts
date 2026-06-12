@@ -263,6 +263,23 @@ export const ar: SiteContent = {
     ],
   },
 
+  spine: {
+    railLabel: "رحلتك على طول العمود الفقري",
+    nodes: [
+      { href: "#hero", label: "البداية" },
+      { href: "#problem", label: "المشكلة" },
+      { href: "#approach", label: "طريقتي" },
+      { href: "#credibility", label: "الأساس" },
+      { href: "#story", label: "قصتي" },
+      { href: "#testimonials", label: "نتائج العملاء" },
+      { href: "#booking", label: "احجز مكالمتك" },
+      { href: "#faq", label: "الأسئلة الشائعة" },
+    ],
+    vertebraLabels: ["L1", "L2", "L3", "L4", "L5"],
+    lumbarCaption: "الفقرات القطنية L1–L5 — حيث نعيد بناء القوة، فقرة بعد فقرة.",
+    sacrumCaption: "العجز — الأساس الذي يُبنى عليه كل شيء.",
+  },
+
   finalCta: {
     title: "خطوتك الأولى لا تحتاج شجاعة كبيرة — فقط مكالمة",
     text: "مكالمة مجانية واحدة قد تكون الفرق بين سنة أخرى من الخوف… وبين استرجاع حياتك.",

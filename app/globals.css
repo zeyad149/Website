@@ -25,6 +25,11 @@
   --color-ember-500: #db8f33;
   --color-ember-600: #b86f1f;
 
+  /* "inflamed" = the restrained red used only at the tense TOP of the
+     spine (hero/problem). The pain→strength arc runs inflamed → ember. */
+  --color-inflamed-400: #d4705a;
+  --color-inflamed-500: #c5544a;
+
   /* Font stacks — the actual font files are loaded in app/[locale]/layout.tsx */
   --font-arabic: var(--font-ibm-plex-arabic), "Tajawal", system-ui, sans-serif;
   --font-latin: var(--font-manrope), system-ui, sans-serif;
@@ -179,4 +184,128 @@ html.js .reveal.is-visible {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none; /* Chrome / Safari */
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   SPINE SCROLL SYSTEM (decorative, progressive enhancement)
+   See components/spine/ and the "Spine scroll system" section of the README.
+
+   State model for every vertebra (.vtb):
+   - default (JS, before its moment): dim, neutral surface
+   - .is-lit (set by scroll choreography): fills with its own --v-color
+   - no JS:               every vertebra renders lit (calm final state)
+   - prefers-reduced-motion: every vertebra renders lit, paths fully drawn,
+     traveling nodes hidden → the page behaves like the static site.
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* Vertebra ------------------------------------------------------------- */
+.vtb .vtb-body {
+  fill: color-mix(in srgb, var(--color-sand-100) 7%, var(--color-ink-800));
+  stroke: color-mix(in srgb, var(--color-sand-100) 16%, transparent);
+  stroke-width: 1;
+  transition:
+    fill 600ms ease,
+    filter 600ms ease;
+}
+.vtb .vtb-label {
+  fill: var(--color-sand-400);
+  transition: fill 600ms ease;
+}
+.vtb .vtb-disc {
+  fill: color-mix(in srgb, var(--color-sand-100) 10%, transparent);
+}
+.vtb.is-lit .vtb-body,
+html:not(.js) .vtb .vtb-body {
+  fill: var(--v-color);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--v-color) 55%, transparent));
+}
+.vtb.is-lit .vtb-label,
+html:not(.js) .vtb .vtb-label {
+  fill: var(--color-ink-950);
+}
+
+/* Spine path: drawn in via stroke-dashoffset (paths carry pathLength=1).
+   Hidden only when JS will animate it; always visible otherwise. */
+.spine-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  fill: none;
+}
+html.js .spine-path {
+  stroke-dashoffset: 1;
+}
+
+/* Vertebrae of entrance-animated figures start invisible (JS fades them in). */
+html.js .spine-anim .vtb {
+  opacity: 0;
+}
+
+/* Traveling node: exists only for the JS + full-motion experience. */
+.spine-node {
+  display: none;
+}
+html.js .spine-node {
+  display: block;
+}
+
+/* Pulsing halo on the C1 node in the hero. */
+.spine-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spine-pulse 2.6s ease-in-out infinite;
+}
+@keyframes spine-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.3);
+  }
+}
+
+/* If GSAP fails to load, components add .spine-fallback → static final state. */
+html.js .spine-fallback .spine-path {
+  stroke-dashoffset: 0;
+}
+html.js .spine-fallback .vtb {
+  opacity: 1;
+}
+html.js .spine-fallback .vtb .vtb-body {
+  fill: var(--v-color);
+}
+html.js .spine-fallback .vtb .vtb-label {
+  fill: var(--color-ink-950);
+}
+html.js .spine-fallback .spine-node {
+  display: none;
+}
+
+/* Reduced motion: static site — paths drawn, vertebrae lit, no pulses,
+   no traveling nodes. (JS also skips creating any scroll animation.) */
+@media (prefers-reduced-motion: reduce) {
+  html.js .spine-path {
+    stroke-dashoffset: 0;
+  }
+  html.js .spine-anim .vtb {
+    opacity: 1;
+  }
+  html.js .vtb .vtb-body {
+    fill: var(--v-color);
+  }
+  html.js .vtb .vtb-label {
+    fill: var(--color-ink-950);
+  }
+  html.js .spine-node {
+    display: none;
+  }
+  .spine-pulse {
+    animation: none;
+  }
+  .vtb .vtb-body,
+  .vtb .vtb-label {
+    transition: none;
+  }
 }

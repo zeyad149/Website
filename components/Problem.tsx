@@ -1,14 +1,21 @@
 import type { SiteContent } from "@/content/types";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
+import DecorativeSpine from "./spine/DecorativeSpine";
 
 /**
  * The problem — names everything they've tried, validates the fear,
- * then turns toward hope ("your body isn't broken").
+ * then turns toward hope ("your body isn't broken"). The thoracic spine
+ * sits guarded and tight at the section's edge on wide screens.
  */
 export default function Problem({ t }: { t: SiteContent }) {
   return (
-    <section id="problem" className="py-24 sm:py-32">
+    <section id="problem" className="relative isolate py-24 sm:py-32">
+      {/* Thoracic segment — guarded, dim, tight. Decorative, wide screens only. */}
+      <DecorativeSpine
+        variant="thoracic"
+        className="pointer-events-none absolute top-36 -z-10 hidden w-14 opacity-50 xl:start-5 xl:block 2xl:start-12 2xl:w-16"
+      />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           eyebrow={t.problem.eyebrow}

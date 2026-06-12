@@ -11,6 +11,7 @@ import Booking from "@/components/Booking";
 import FAQ from "@/components/FAQ";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
+import SpineRail from "@/components/spine/SpineRail";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -40,6 +41,9 @@ export default async function HomePage({ params }: PageProps) {
         <FinalCTA t={t} />
       </main>
       <Footer locale={locale} t={t} />
+      {/* The persistent spine progress rail (after the content in DOM order
+          so keyboard users reach the page before its jump links). */}
+      <SpineRail label={t.spine.railLabel} nodes={t.spine.nodes} />
     </>
   );
 }

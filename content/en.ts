@@ -262,6 +262,23 @@ export const en: SiteContent = {
     ],
   },
 
+  spine: {
+    railLabel: "Your journey down the spine",
+    nodes: [
+      { href: "#hero", label: "The start" },
+      { href: "#problem", label: "The problem" },
+      { href: "#approach", label: "My approach" },
+      { href: "#credibility", label: "The foundation" },
+      { href: "#story", label: "My story" },
+      { href: "#testimonials", label: "Client results" },
+      { href: "#booking", label: "Book your call" },
+      { href: "#faq", label: "FAQ" },
+    ],
+    vertebraLabels: ["L1", "L2", "L3", "L4", "L5"],
+    lumbarCaption: "The lumbar vertebrae L1–L5 — where strength is rebuilt, one vertebra at a time.",
+    sacrumCaption: "The sacrum — the foundation everything rests on.",
+  },
+
   finalCta: {
     title: "Your first step doesn't take much courage — just one call",
     text: "One free call could be the difference between another year of fear… and getting your life back.",

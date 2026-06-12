@@ -1,15 +1,18 @@
 import type { SiteContent } from "@/content/types";
 import Reveal from "./Reveal";
+import DecorativeSpine from "./spine/DecorativeSpine";
 
 /**
  * Hero — full-screen opener: eyebrow, headline (supports \n line breaks),
  * one-line promise, primary CTA to booking, secondary CTA to the method.
+ * The top of the spine (cervical, tense, bright node at C1) glows at the
+ * inline-end edge — the visitor's journey down the spine starts here.
  */
 export default function Hero({ t }: { t: SiteContent }) {
   const headlineLines = t.hero.headline.split("\n");
 
   return (
-    <section className="relative isolate overflow-hidden">
+    <section id="hero" className="relative isolate overflow-hidden">
       {/* Warm ambient glow behind the headline (decorative). */}
       <div
         aria-hidden="true"
@@ -18,6 +21,12 @@ export default function Hero({ t }: { t: SiteContent }) {
         <div className="absolute start-1/2 top-[-20%] h-[34rem] w-[34rem] rounded-full bg-ember-500/15 blur-[120px] ltr:-translate-x-1/2 rtl:translate-x-1/2" />
         <div className="absolute bottom-[-30%] end-[-10%] h-[28rem] w-[28rem] rounded-full bg-ember-600/10 blur-[120px]" />
       </div>
+
+      {/* Top of the spine — cervical segment, tense red, bright C1 node. */}
+      <DecorativeSpine
+        variant="cervical"
+        className="pointer-events-none absolute end-3 top-24 -z-[5] w-12 opacity-40 sm:end-8 sm:w-16 sm:opacity-60 lg:end-16 lg:top-28 lg:w-20 lg:opacity-80"
+      />
 
       <div className="mx-auto flex min-h-svh max-w-6xl flex-col items-center justify-center px-4 pb-20 pt-32 text-center sm:px-6">
         <Reveal>
